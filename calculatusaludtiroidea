@@ -1,0 +1,210 @@
+# ==========================================
+# SISTEMA INTEGRADO DE SALUD METABÓLICA
+# IMC + METABOLISMO + TIROIDES + DIETA
+# ==========================================
+
+print("\n======================================")
+print("   SISTEMA INTEGRADO DE SALUD")
+print("======================================\n")
+
+# ----------------------------
+# 1. DATOS PERSONALES
+# ----------------------------
+
+peso = float(input("Peso (kg): "))
+altura = float(input("Altura (m): "))
+edad = int(input("Edad: "))
+sexo = input("Sexo (M/F): ").upper()
+
+print("\nNivel de actividad física:")
+print("1 = Baja")
+print("2 = Media")
+print("3 = Alta")
+
+actividad = int(input("Seleccione (1-3): "))
+
+# ----------------------------
+# 2. IMC
+# ----------------------------
+
+imc = peso / (altura ** 2)
+
+print("\n--- RESULTADOS ---")
+print("IMC:", round(imc, 2))
+
+if imc < 18.5:
+    estado_imc = "Bajo peso"
+elif imc < 25:
+    estado_imc = "Normal"
+elif imc < 30:
+    estado_imc = "Sobrepeso"
+else:
+    estado_imc = "Obesidad"
+
+print("Estado IMC:", estado_imc)
+
+# ----------------------------
+# 3. METABOLISMO BASAL (TMB)
+# ----------------------------
+
+altura_cm = altura * 100
+
+if sexo == "M":
+    tmb = 88.36 + (13.4 * peso) + (4.8 * altura_cm) - (5.7 * edad)
+else:
+    tmb = 447.6 + (9.2 * peso) + (3.1 * altura_cm) - (4.3 * edad)
+
+# Factor de actividad
+if actividad == 1:
+    calorias = tmb * 1.2
+elif actividad == 2:
+    calorias = tmb * 1.55
+else:
+    calorias = tmb * 1.75
+
+print("\nGasto energético estimado:", round(calorias, 2), "kcal/día")
+
+# ----------------------------
+# 4. HÁBITOS
+# ----------------------------
+
+print("\n--- HÁBITOS ---")
+
+sueno = int(input("Horas de sueño: "))
+ejercicio = int(input("Días de ejercicio por semana: "))
+ultra = int(input("Consumo de ultraprocesados (0-3): "))
+
+# ----------------------------
+# 5. ENCUESTA DE MICRONUTRIENTES
+# ----------------------------
+
+print("\n=== FRECUENCIA DE CONSUMO SEMANAL ===")
+print("(0 = nunca | 1 = 1-2 veces | 2 = 3-4 | 3 = 5+)\n")
+
+# YODO
+sal_yodada = int(input("Sal yodada: "))
+pescado = int(input("Pescado/mariscos: "))
+lacteos = int(input("Lácteos: "))
+
+# SELENIO
+huevos = int(input("Huevos: "))
+frutos_secos = int(input("Frutos secos: "))
+carnes = int(input("Carnes: "))
+
+# Índice (NO valores reales)
+yodo_indice = sal_yodada + pescado + lacteos
+selenio_indice = huevos + frutos_secos + carnes
+
+print("\n--- MICRONUTRIENTES ---")
+print("(Estimación cualitativa, no valores clínicos reales)")
+
+# Evaluación
+if yodo_indice <= 2:
+    estado_yodo = "Bajo"
+elif yodo_indice <= 5:
+    estado_yodo = "Adecuado"
+else:
+    estado_yodo = "Alto"
+
+if selenio_indice <= 2:
+    estado_selenio = "Bajo"
+elif selenio_indice <= 5:
+    estado_selenio = "Adecuado"
+else:
+    estado_selenio = "Alto"
+
+print("Yodo:", estado_yodo)
+print("Selenio:", estado_selenio)
+
+# ----------------------------
+# 6. EVALUACIÓN TIROIDEA (SIMULADA)
+# ----------------------------
+
+print("\n--- EVALUACIÓN TIROIDEA ---")
+
+if estado_yodo == "Bajo" and estado_selenio == "Bajo":
+    tiroides = "Alto riesgo de alteración tiroidea (déficit de yodo y selenio)"
+elif estado_yodo == "Bajo":
+    tiroides = "Posible alteración tiroidea por déficit de yodo"
+elif estado_selenio == "Bajo":
+    tiroides = "Posible alteración en conversión de T4 a T3 (déficit de selenio)"
+else:
+    tiroides = "Función tiroidea estimada normal"
+
+print(tiroides)
+
+# ----------------------------
+# 7. ANÁLISIS METABÓLICO
+# ----------------------------
+
+print("\n--- ANÁLISIS METABÓLICO ---")
+
+if calorias > tmb * 1.3:
+    print("- Posible superávit energético (riesgo de aumento de peso)")
+elif calorias < tmb:
+    print("- Posible déficit energético")
+else:
+    print("- Balance energético adecuado")
+
+# Relación con IMC
+if imc >= 25 and calorias > tmb * 1.3:
+    print("- El exceso calórico puede contribuir a la obesidad")
+
+# ----------------------------
+# 8. ANÁLISIS DE HÁBITOS
+# ----------------------------
+
+print("\n--- ANÁLISIS DE HÁBITOS ---")
+
+if sueno < 6:
+    print("- Falta de sueño: puede afectar el metabolismo hormonal")
+
+if ejercicio < 2:
+    print("- Bajo nivel de actividad física")
+
+if ultra >= 2:
+    print("- Alto consumo de ultraprocesados")
+    print("- Riesgo de baja calidad nutricional y déficit de micronutrientes")
+
+# ----------------------------
+# 9. ÍNDICE DE RIESGO
+# ----------------------------
+
+riesgo = 0
+
+if imc >= 25:
+    riesgo += 1
+if ultra >= 2:
+    riesgo += 1
+if estado_yodo == "Bajo" or estado_selenio == "Bajo":
+    riesgo += 1
+if calorias > tmb * 1.3:
+    riesgo += 1
+
+print("\nÍndice de riesgo metabólico:", riesgo, "/4")
+
+if riesgo >= 3:
+    print("Alto riesgo metabólico")
+elif riesgo == 2:
+    print("Riesgo moderado")
+else:
+    print("Riesgo bajo")
+
+# ----------------------------
+# 10. CONCLUSIÓN
+# ----------------------------
+
+print("\n--- CONCLUSIÓN GENERAL ---")
+
+if imc >= 25:
+    print("- Existe riesgo de sobrepeso u obesidad")
+
+if "riesgo" in tiroides.lower():
+    print("- Posible alteración en la función tiroidea")
+
+if ultra >= 2:
+    print("- La dieta podría estar afectando el metabolismo")
+
+print("\nEste sistema entrega una evaluación educativa basada en modelos fisiológicos.")
+print("No reemplaza diagnóstico médico profesional.")
+print("======================================")
